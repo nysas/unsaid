@@ -13,7 +13,7 @@ Import each component from its own file (`@/components/button`, not a barrel). T
 | `text-ink`, `text-ink-muted`, `text-ink-subtle` | Primary, secondary and tertiary text on glass. All pass WCAG AA on the glass surfaces. Use `ink-subtle` only for metadata ≥ 12px. |
 | `text-accent`, `bg-accent`, `accent-2`, `accent-3`, `accent-ink` | Per-theme pastel accents. `accent-ink` is the dark text colour that goes on accent fills. |
 | `lilac periwinkle pink mint honey sky coral` | Static pastels. Status colours: `mint` = success, `honey` = warning, `coral` = danger, `sky` = info. |
-| `font-sans` (Manrope) / `font-display` (Instrument Serif) | Use `font-display italic` for headlines. |
+| `font-sans` (Manrope) / `font-display` (Bagel Fat One) | `font-display` is the bubbly Y2K headline face. `h1`/`h2` with it get a liquid-chrome fill automatically (see the end of `globals.css`); the face has no italic, so `italic` is ignored. To switch to Sergio Trendy, add its `@font-face` and put it first in `--font-display`. |
 | `rounded-pebble` (22px) / `rounded-glass` (28px) | Control radius / panel radius. |
 | `ease-soft`, `ease-spring` | Default easing and the bouncy easing used for knobs and stars. |
 | `glass` | Standard frosted panel with specular top edge, inner glow and refractive gradient border. Uses `::before`. |

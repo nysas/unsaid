@@ -9,7 +9,8 @@
 
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  /* Bubbly Y2K display face. To use Sergio Trendy, add its @font-face and put "Sergio Trendy" first here. */
+  --font-display: "Bagel Fat One", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
 
   --color-void: #000000;
   --color-night: #07060c;
@@ -432,4 +433,59 @@
   .anim-shooting {
     display: none;
   }
+}
+
+
+/*
+ * Display type: bubbly Y2K lettering with a liquid-chrome fill.
+ * The face has no italic, so headlines stay upright even where markup still says "italic".
+ * Unlayered on purpose: it must win over the (layered) Tailwind utilities.
+ */
+.font-display {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.font-display:is(h1, h2, .text-glow) {
+  /* Chrome: bright sky highlight, a hard horizon line, then a tinted reflection from the theme accents. */
+  background-image:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #eef0ff 22%,
+      #aab2d8 44%,
+      #5d6492 49%,
+      #e9e6ff 52%,
+      color-mix(in srgb, var(--accent) 80%, #fff) 74%,
+      color-mix(in srgb, var(--accent-2) 70%, #fff) 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* text-shadow would show through the transparent fill, so glow with a filter instead. */
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.35)) drop-shadow(0 6px 22px rgb(var(--accent-rgb) / 0.4));
+  /* Repeat the chrome once per line of text, so every line gets the full sky-to-horizon sweep. */
+  background-size: 100% 1lh;
+  background-repeat: repeat-y;
+  padding-bottom: 0.06em;
+}
+
+/* An accent span inside a chrome heading becomes the colourful, iridescent variant of the same chrome. */
+.font-display .text-accent-gradient {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--accent) 55%, #fff) 24%,
+    color-mix(in srgb, var(--accent-3) 70%, #5d6492) 46%,
+    #5d6492 50%,
+    color-mix(in srgb, var(--accent-3) 85%, #fff) 54%,
+    var(--accent-3) 78%,
+    color-mix(in srgb, var(--accent) 80%, #fff) 100%
+  );
+  background-size: 100% 1lh;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
 }

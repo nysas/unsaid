@@ -1,6 +1,5 @@
 import "@fontsource-variable/manrope";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/bagel-fat-one/400.css";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
